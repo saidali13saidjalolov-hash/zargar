@@ -1,0 +1,1168 @@
+/* ==========================================================================
+   NZARGAR — HEADER, MEGA-MENU, LIVE SEARCH & VIP SHOWROOM STYLESHEET
+   Fayl: src/components/Header.css
+   Arxitektura: Sticky Glassmorphism Navigation, Keyframe Motion Choreography,
+                Mega-Menu Grid, Search Popover, Mobile Drawer & Showroom Modal
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. HEADER KEYFRAME ANIMATIONS
+   -------------------------------------------------------------------------- */
+@keyframes nzLivePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.85;
+    box-shadow: 0 0 0 7px rgba(212, 175, 55, 0);
+  }
+}
+
+@keyframes nzTickerFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nzMegaReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nzPopoverDrop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes nzActionHeartbeat {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.24);
+  }
+  50% {
+    transform: scale(0.92);
+  }
+  75% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes nzMobileSlideRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nzEmblemRotate {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(4deg) scale(1.04);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. STICKY HEADER CONTAINER & GLASSMORPHISM STATE
+   -------------------------------------------------------------------------- */
+.nz-header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  width: 100%;
+  background: rgba(8, 8, 10, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--nz-border-subtle);
+  transition: background 0.4s var(--nz-ease-luxury),
+    box-shadow 0.4s var(--nz-ease-luxury),
+    border-color 0.4s var(--nz-ease-luxury);
+}
+
+.nz-header.is-scrolled {
+  background: rgba(8, 8, 10, 0.95);
+  border-bottom-color: var(--nz-border-medium);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+}
+
+/* --------------------------------------------------------------------------
+   3. TOP ANNOUNCEMENT BAR & TICKER CAROUSEL
+   -------------------------------------------------------------------------- */
+.nz-topbar {
+  background: linear-gradient(
+    90deg,
+    rgba(212, 175, 55, 0.08) 0%,
+    rgba(18, 18, 24, 0.96) 35%,
+    rgba(18, 18, 24, 0.96) 65%,
+    rgba(212, 175, 55, 0.08) 100%
+  );
+  border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+  font-size: 0.78rem;
+  color: var(--nz-text-secondary);
+  transition: max-height 0.35s var(--nz-ease-luxury),
+    opacity 0.3s ease;
+}
+
+.nz-header.is-scrolled .nz-topbar {
+  border-bottom-color: rgba(212, 175, 55, 0.08);
+}
+
+.nz-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 38px;
+}
+
+.nz-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.nz-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--nz-gold-400);
+  animation: nzLivePulse 2.4s infinite;
+}
+
+.nz-topbar-city {
+  color: var(--nz-text-secondary);
+  font-weight: 500;
+}
+
+.nz-topbar-sep {
+  color: rgba(212, 175, 55, 0.28);
+}
+
+.nz-topbar-phone {
+  color: var(--nz-gold-200);
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: color 0.25s ease;
+}
+
+.nz-topbar-phone:hover {
+  color: var(--nz-gold-400);
+}
+
+/* Center Ticker */
+.nz-ticker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex: 1;
+  max-width: 640px;
+  min-width: 0;
+}
+
+.nz-ticker-arrow {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: var(--nz-text-muted);
+  font-size: 1rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition: color 0.25s ease, background 0.25s ease;
+  flex-shrink: 0;
+}
+
+.nz-ticker-arrow:hover {
+  color: var(--nz-gold-300);
+  background: rgba(212, 175, 55, 0.14);
+}
+
+.nz-ticker-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  animation: nzTickerFadeUp 0.45s var(--nz-ease-luxury) forwards;
+}
+
+.nz-ticker-badge {
+  padding: 2px 8px;
+  border-radius: var(--nz-radius-full);
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: var(--nz-gold-300);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  flex-shrink: 0;
+}
+
+.nz-ticker-content p {
+  color: var(--nz-text-primary);
+  font-size: 0.77rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Topbar Right Showroom CTA */
+.nz-topbar-right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nz-showroom-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: var(--nz-radius-full);
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  color: var(--nz-gold-200);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: all 0.3s var(--nz-ease-luxury);
+}
+
+.nz-showroom-trigger:hover {
+  background: var(--nz-gradient-gold);
+  color: var(--nz-text-dark);
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
+}
+
+.nz-diamond-mini {
+  font-size: 0.85rem;
+  color: var(--nz-gold-400);
+  transition: color 0.3s ease;
+}
+
+.nz-showroom-trigger:hover .nz-diamond-mini {
+  color: var(--nz-text-dark);
+}
+
+/* --------------------------------------------------------------------------
+   4. MAIN NAVBAR, BRAND IDENTITY & NAVIGATION LINKS
+   -------------------------------------------------------------------------- */
+.nz-navbar {
+  position: relative;
+}
+
+.nz-navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 78px;
+  transition: height 0.35s var(--nz-ease-luxury);
+}
+
+.nz-header.is-scrolled .nz-navbar-inner {
+  height: 68px;
+}
+
+/* Brand Logo */
+.nz-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+  group: brand;
+}
+
+.nz-brand-emblem {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(
+    145deg,
+    rgba(212, 175, 55, 0.16),
+    rgba(212, 175, 55, 0.03)
+  );
+  border: 1px solid var(--nz-border-medium);
+  display: grid;
+  place-items: center;
+  transition: transform 0.5s var(--nz-ease-luxury),
+    box-shadow 0.5s var(--nz-ease-luxury),
+    border-color 0.3s ease;
+}
+
+.nz-brand:hover .nz-brand-emblem {
+  border-color: var(--nz-gold-400);
+  box-shadow: 0 0 22px rgba(212, 175, 55, 0.28);
+  animation: nzEmblemRotate 1.4s ease-in-out;
+}
+
+.nz-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.nz-brand-name {
+  font-family: var(--nz-font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  background: linear-gradient(120deg, #fbf3d5 0%, #d4af37 55%, #f3df9b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nz-brand-sub {
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  color: var(--nz-text-muted);
+  margin-top: 3px;
+}
+
+/* Desktop Navigation Links */
+.nz-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nz-nav-item-mega {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.nz-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 13px;
+  border-radius: var(--nz-radius-full);
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: var(--nz-text-secondary);
+  white-space: nowrap;
+  transition: color 0.28s ease, background 0.28s ease;
+}
+
+.nz-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  border-radius: var(--nz-radius-full);
+  background: var(--nz-gradient-gold);
+  transform: translateX(-50%);
+  transition: width 0.32s var(--nz-ease-luxury);
+}
+
+.nz-nav-link:hover,
+.nz-nav-link.is-open {
+  color: var(--nz-text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.nz-nav-link:hover::after,
+.nz-nav-link.is-active::after,
+.nz-nav-link.is-open::after {
+  width: 55%;
+}
+
+.nz-nav-link.is-active {
+  color: var(--nz-gold-300);
+  font-weight: 600;
+}
+
+.nz-chevron {
+  transition: transform 0.3s var(--nz-ease-luxury);
+}
+
+.nz-nav-link.is-open .nz-chevron {
+  transform: rotate(180deg);
+  color: var(--nz-gold-400);
+}
+
+.nz-nav-link-accent {
+  color: var(--nz-gold-300);
+  background: rgba(212, 175, 55, 0.09);
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  margin-left: 4px;
+}
+
+.nz-nav-link-accent:hover {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: var(--nz-gold-400);
+  color: var(--nz-gold-100);
+}
+
+/* --------------------------------------------------------------------------
+   5. HEADER RIGHT ACTIONS: LIVE SEARCH, WISHLIST & CART
+   -------------------------------------------------------------------------- */
+.nz-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Live Search Box */
+.nz-search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 235px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--nz-radius-full);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--nz-border-white);
+  transition: width 0.38s var(--nz-ease-luxury),
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.nz-search-wrapper.is-focused {
+  width: 285px;
+  background: var(--nz-bg-elevated);
+  border-color: var(--nz-gold-400);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+}
+
+.nz-search-icon {
+  color: var(--nz-text-muted);
+  flex-shrink: 0;
+  margin-right: 8px;
+  transition: color 0.25s ease;
+}
+
+.nz-search-wrapper.is-focused .nz-search-icon {
+  color: var(--nz-gold-400);
+}
+
+.nz-search-input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.84rem;
+  color: var(--nz-text-primary);
+}
+
+.nz-search-input::placeholder {
+  color: var(--nz-text-muted);
+}
+
+.nz-search-kbd {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--nz-text-muted);
+  font-size: 0.72rem;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+
+.nz-search-clear {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--nz-text-secondary);
+  font-size: 0.7rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.nz-search-clear:hover {
+  background: rgba(212, 175, 55, 0.25);
+  color: var(--nz-gold-100);
+}
+
+/* Search Popover */
+.nz-search-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 310px;
+  padding: 16px;
+  border-radius: var(--nz-radius-md);
+  background: var(--nz-bg-glass-heavy);
+  border: 1px solid var(--nz-border-medium);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--nz-shadow-md);
+  z-index: 950;
+  animation: nzPopoverDrop 0.28s var(--nz-ease-luxury) forwards;
+}
+
+.nz-popover-title {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nz-gold-400);
+  margin-bottom: 10px;
+}
+
+.nz-trending-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.nz-trending-chip {
+  padding: 6px 12px;
+  border-radius: var(--nz-radius-full);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--nz-border-white);
+  font-size: 0.8rem;
+  color: var(--nz-text-secondary);
+  transition: all 0.25s ease;
+}
+
+.nz-trending-chip:hover {
+  background: rgba(212, 175, 55, 0.16);
+  border-color: var(--nz-gold-400);
+  color: var(--nz-gold-100);
+}
+
+/* Wishlist & Cart Action Buttons */
+.nz-icon-action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--nz-radius-full);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--nz-border-white);
+  color: var(--nz-text-primary);
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: all 0.3s var(--nz-ease-luxury);
+}
+
+.nz-icon-action:hover {
+  background: rgba(212, 175, 55, 0.12);
+  border-color: var(--nz-border-medium);
+  color: var(--nz-gold-200);
+  transform: translateY(-1px);
+}
+
+.nz-icon-action svg {
+  color: var(--nz-gold-300);
+  flex-shrink: 0;
+}
+
+.nz-icon-action.is-pulsing {
+  animation: nzActionHeartbeat 0.6s var(--nz-ease-bounce);
+  border-color: var(--nz-gold-400);
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.32);
+}
+
+.nz-count-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--nz-radius-full);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--nz-text-secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+  transition: all 0.3s ease;
+}
+
+.nz-count-badge.has-items {
+  background: rgba(212, 175, 55, 0.25);
+  color: var(--nz-gold-200);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+.nz-count-badge--gold.has-items {
+  background: var(--nz-gradient-gold);
+  color: var(--nz-text-dark);
+  border: none;
+}
+
+/* Scroll Progress Line */
+.nz-scroll-progress-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nz-scroll-progress-bar {
+  height: 100%;
+  background: var(--nz-gradient-gold);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+  transition: width 0.12s linear;
+}
+
+/* --------------------------------------------------------------------------
+   6. LUXURY MEGA-MENU DROPDOWN
+   -------------------------------------------------------------------------- */
+.nz-mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: rgba(11, 11, 15, 0.97);
+  border-top: 1px solid var(--nz-border-subtle);
+  border-bottom: 1px solid var(--nz-border-medium);
+  backdrop-filter: blur(24px);
+  box-shadow: var(--nz-shadow-lg);
+  padding: 34px 0 38px;
+  z-index: 940;
+  animation: nzMegaReveal 0.34s var(--nz-ease-luxury) forwards;
+}
+
+.nz-mega-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 0.95fr;
+  gap: 34px;
+  align-items: stretch;
+}
+
+.nz-mega-heading {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--nz-gold-400);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--nz-border-subtle);
+}
+
+.nz-mega-cat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nz-mega-cat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 14px;
+  border-radius: var(--nz-radius-md);
+  background: transparent;
+  border: 1px solid transparent;
+  text-align: left;
+  transition: all 0.28s var(--nz-ease-luxury);
+}
+
+.nz-mega-cat-item:hover {
+  background: rgba(212, 175, 55, 0.08);
+  border-color: var(--nz-border-medium);
+  transform: translateX(4px);
+}
+
+.nz-mega-cat-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.nz-mega-cat-title strong {
+  font-size: 0.95rem;
+  color: var(--nz-text-primary);
+}
+
+.nz-mega-pill {
+  padding: 2px 8px;
+  border-radius: var(--nz-radius-full);
+  background: var(--nz-gradient-gold);
+  color: var(--nz-text-dark);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.nz-mega-cat-item p {
+  font-size: 0.8rem;
+  color: var(--nz-text-secondary);
+}
+
+.nz-mega-count {
+  font-size: 0.76rem;
+  color: var(--nz-gold-300);
+  white-space: nowrap;
+}
+
+/* Mega Menu Metals Column */
+.nz-mega-metals {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nz-mega-metal-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: var(--nz-radius-md);
+  background: var(--nz-bg-elevated);
+  border: 1px solid var(--nz-border-white);
+  cursor: pointer;
+  transition: all 0.28s ease;
+}
+
+.nz-mega-metal-card:hover {
+  border-color: var(--nz-border-medium);
+  transform: translateY(-2px);
+}
+
+.nz-metal-swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.45),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+  flex-shrink: 0;
+}
+
+.nz-mega-metal-card strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--nz-text-primary);
+}
+
+.nz-mega-metal-card small {
+  font-size: 0.77rem;
+  color: var(--nz-text-secondary);
+}
+
+/* Mega Menu Spotlight Card */
+.nz-mega-spotlight {
+  position: relative;
+  border-radius: var(--nz-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--nz-border-medium);
+  min-height: 275px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.nz-mega-spotlight img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--nz-ease-luxury);
+}
+
+.nz-mega-spotlight:hover img {
+  transform: scale(1.07);
+}
+
+.nz-mega-spotlight-overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 22px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(8, 8, 10, 0.85) 45%,
+    rgba(8, 8, 10, 0.97) 100%
+  );
+}
+
+.nz-mega-spotlight-overlay span {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--nz-gold-300);
+  margin-bottom: 4px;
+}
+
+.nz-mega-spotlight-overlay h4 {
+  font-family: var(--nz-font-display);
+  font-size: 1.45rem;
+  color: var(--nz-text-primary);
+  margin-bottom: 6px;
+}
+
+.nz-mega-spotlight-overlay p {
+  font-size: 0.8rem;
+  color: var(--nz-text-secondary);
+  margin-bottom: 14px;
+}
+
+.nz-mega-cta {
+  padding: 8px 16px;
+  border-radius: var(--nz-radius-full);
+  background: var(--nz-gradient-gold);
+  color: var(--nz-text-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: transform 0.25s ease;
+}
+
+.nz-mega-cta:hover {
+  transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   7. MOBILE BURGER BUTTON & SLIDE-IN DRAWER
+   -------------------------------------------------------------------------- */
+.nz-burger-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: var(--nz-radius-sm);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--nz-border-white);
+}
+
+.nz-burger-btn span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--nz-gold-300);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.nz-burger-btn.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nz-burger-btn.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.nz-burger-btn.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.nz-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: rgba(4, 4, 6, 0.8);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: flex-start;
+  animation: nzFadeBackdrop 0.28s ease forwards;
+}
+
+.nz-mobile-drawer {
+  width: 100%;
+  max-width: 370px;
+  height: 100%;
+  background: var(--nz-bg-secondary);
+  border-right: 1px solid var(--nz-border-medium);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+  animation: nzMobileSlideRight 0.38s var(--nz-ease-luxury) forwards;
+}
+
+.nz-mobile-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--nz-border-subtle);
+}
+
+.nz-mobile-search input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: var(--nz-radius-sm);
+  background: var(--nz-bg-primary);
+  border: 1px solid var(--nz-border-medium);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.nz-mobile-nav-group {
+  border-radius: var(--nz-radius-md);
+  background: var(--nz-bg-elevated);
+  border: 1px solid var(--nz-border-white);
+  padding: 14px;
+}
+
+.nz-mobile-accordion-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--nz-gold-200);
+}
+
+.nz-mobile-cat-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--nz-border-white);
+}
+
+.nz-mobile-cat-links button {
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: var(--nz-radius-xs);
+  font-size: 0.88rem;
+  color: var(--nz-text-secondary);
+  transition: all 0.2s ease;
+}
+
+.nz-mobile-cat-links button:hover,
+.nz-mobile-cat-links button.is-active {
+  background: rgba(212, 175, 55, 0.16);
+  color: var(--nz-gold-200);
+  font-weight: 600;
+}
+
+.nz-mobile-quick-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nz-mobile-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border-radius: var(--nz-radius-md);
+  background: var(--nz-bg-elevated);
+  border: 1px solid var(--nz-border-white);
+  font-size: 0.9rem;
+}
+
+.nz-mobile-action-row strong {
+  color: var(--nz-gold-300);
+}
+
+.nz-mobile-footer-info {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--nz-border-subtle);
+  font-size: 0.82rem;
+  color: var(--nz-text-secondary);
+}
+
+.nz-mobile-footer-info a {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--nz-gold-300);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   8. VIP SHOWROOM / BOUTIQUE BOOKING MODAL
+   -------------------------------------------------------------------------- */
+.nz-showroom-modal {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: var(--nz-radius-xl);
+  background: var(--nz-bg-secondary);
+  border: 1px solid var(--nz-border-medium);
+  padding: 36px;
+  box-shadow: var(--nz-shadow-lg);
+  animation: nzModalPop 0.4s var(--nz-ease-luxury) forwards;
+}
+
+.nz-showroom-modal h3 {
+  font-family: var(--nz-font-display);
+  font-size: 2rem;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.nz-showroom-sub {
+  font-size: 0.9rem;
+  color: var(--nz-text-secondary);
+  margin-bottom: 22px;
+}
+
+.nz-boutique-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.nz-boutique-card {
+  text-align: left;
+  padding: 16px;
+  border-radius: var(--nz-radius-md);
+  background: var(--nz-bg-elevated);
+  border: 1px solid var(--nz-border-white);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: all 0.28s ease;
+}
+
+.nz-boutique-card:hover {
+  border-color: var(--nz-border-medium);
+}
+
+.nz-boutique-card.is-selected {
+  background: rgba(212, 175, 55, 0.12);
+  border-color: var(--nz-gold-400);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.16);
+}
+
+.nz-boutique-card strong {
+  font-size: 0.95rem;
+  color: var(--nz-gold-200);
+}
+
+.nz-boutique-card span {
+  font-size: 0.8rem;
+  color: var(--nz-text-primary);
+  line-height: 1.45;
+}
+
+.nz-boutique-card small {
+  font-size: 0.75rem;
+  color: var(--nz-text-muted);
+}
+
+.nz-showroom-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   9. HEADER RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1240px) {
+  .nz-nav-links {
+    display: none;
+  }
+
+  .nz-burger-btn {
+    display: flex;
+  }
+
+  .nz-search-wrapper {
+    width: 220px;
+  }
+}
+
+@media (max-width: 860px) {
+  .nz-topbar-left,
+  .nz-topbar-right {
+    display: none;
+  }
+
+  .nz-ticker {
+    max-width: 100%;
+  }
+
+  .nz-action-label {
+    display: none;
+  }
+
+  .nz-icon-action {
+    padding: 0 11px;
+  }
+}
+
+@media (max-width: 600px) {
+  .nz-navbar-inner {
+    gap: 10px;
+    height: 66px;
+  }
+
+  .nz-brand-name {
+    font-size: 1.35rem;
+  }
+
+  .nz-brand-sub {
+    display: none;
+  }
+
+  .nz-search-wrapper {
+    display: none;
+  }
+
+  .nz-boutique-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .nz-showroom-modal {
+    padding: 24px 18px;
+  }
+}

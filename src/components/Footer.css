@@ -1,0 +1,968 @@
+/* ==========================================================================
+   NZARGAR — LUXURY FOOTER, PRIVÉ VIP CLUB, BOUTIQUES & RING CALCULATOR CSS
+   Fayl: src/components/Footer.css
+   Arxitektura: Senior CSS3 Architecture, Keyframe Motion Choreography,
+                Interactive Ring Size Visualizer, Live Boutique Status &
+                Responsive Multi-Column Layout
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. FOOTER KEYFRAME MOTION ANIMATIONS
+   -------------------------------------------------------------------------- */
+@keyframes nzFooterGlowSweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes nzBranchCardFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nzOpenBeacon {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+  }
+  50% {
+    transform: scale(1.25);
+    box-shadow: 0 0 0 6px rgba(46, 204, 113, 0);
+  }
+}
+
+@keyframes nzRingBreath {
+  0%,
+  100% {
+    box-shadow: 0 0 28px rgba(212, 175, 55, 0.24),
+      inset 0 0 18px rgba(212, 175, 55, 0.14);
+  }
+  50% {
+    box-shadow: 0 0 42px rgba(212, 175, 55, 0.44),
+      inset 0 0 26px rgba(212, 175, 55, 0.25);
+  }
+}
+
+@keyframes nzScrollTopFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. MAIN FOOTER SHELL & TOP GOLD RADIANCE LINE
+   -------------------------------------------------------------------------- */
+.nz-footer {
+  position: relative;
+  background: radial-gradient(
+      circle at 85% 15%,
+      rgba(212, 175, 55, 0.07),
+      transparent 45%
+    ),
+    linear-gradient(180deg, #0a0a0d 0%, #060608 100%);
+  border-top: 1px solid var(--nz-border-subtle);
+  color: var(--nz-text-primary);
+  overflow: hidden;
+}
+
+.nz-footer-top-glow {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.25) 20%,
+    #f3df9b 50%,
+    rgba(212, 175, 55, 0.25) 80%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: nzFooterGlowSweep 8s ease infinite;
+}
+
+/* --------------------------------------------------------------------------
+   3. NZARGAR PRIVÉ — VIP MEMBERSHIP & PROMO SECTION
+   -------------------------------------------------------------------------- */
+.nz-footer-prive {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--nz-border-subtle);
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.06) 0%,
+    rgba(15, 15, 20, 0.6) 55%,
+    rgba(212, 175, 55, 0.04) 100%
+  );
+}
+
+.nz-prive-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 44px;
+}
+
+.nz-footer-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--nz-gold-400);
+  margin-bottom: 10px;
+}
+
+.nz-prive-title {
+  font-family: var(--nz-font-display);
+  font-size: clamp(1.95rem, 3.2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--nz-text-primary);
+  margin-bottom: 12px;
+}
+
+.nz-prive-desc {
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--nz-text-secondary);
+  max-width: 560px;
+}
+
+/* Subscription Form & Success Card */
+.nz-prive-form-box {
+  padding: 26px;
+  border-radius: var(--nz-radius-lg);
+  background: var(--nz-bg-elevated);
+  border: 1px solid var(--nz-border-medium);
+  box-shadow: var(--nz-shadow-md);
+}
+
+.nz-prive-input-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.nz-prive-input-group input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: var(--nz-radius-full);
+  background: var(--nz-bg-primary);
+  border: 1px solid var(--nz-border-white);
+  font-size: 0.9rem;
+  color: var(--nz-text-primary);
+  outline: none;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.nz-prive-input-group input:focus {
+  border-color: var(--nz-gold-400);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+}
+
+.nz-prive-input-group .nz-btn {
+  height: 48px;
+  padding: 0 24px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nz-prive-privacy {
+  display: block;
+  font-size: 0.77rem;
+  color: var(--nz-text-muted);
+}
+
+.nz-prive-error {
+  display: block;
+  font-size: 0.8rem;
+  color: #ff8a7d;
+  font-weight: 500;
+}
+
+.nz-prive-success {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: nzBranchCardFade 0.4s var(--nz-ease-luxury) forwards;
+}
+
+.nz-prive-success-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nz-prive-check {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--nz-gradient-gold);
+  color: var(--nz-text-dark);
+  font-weight: 800;
+  font-size: 1.15rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.nz-prive-success-head strong {
+  display: block;
+  font-size: 0.98rem;
+  color: var(--nz-gold-200);
+}
+
+.nz-prive-success-head p {
+  font-size: 0.82rem;
+  color: var(--nz-text-secondary);
+}
+
+.nz-promo-copy-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: var(--nz-radius-md);
+  background: var(--nz-bg-primary);
+  border: 1px dashed var(--nz-gold-400);
+}
+
+.nz-promo-copy-pill code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--nz-gold-300);
+}
+
+.nz-promo-copy-pill button {
+  padding: 6px 14px;
+  border-radius: var(--nz-radius-full);
+  background: rgba(212, 175, 55, 0.18);
+  color: var(--nz-gold-100);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.nz-promo-copy-pill button:hover {
+  background: var(--nz-gradient-gold);
+  color: var(--nz-text-dark);
+}
+
+/* --------------------------------------------------------------------------
+   4. MAIN 4-COLUMN FOOTER NAVIGATION & BRAND ARCHITECTURE
+   -------------------------------------------------------------------------- */
+.nz-footer-main {
+  padding: 72px 0 64px;
+}
+
+.nz-footer-columns {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr 0.9fr 1.15fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Brand Column */
+.nz-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  margin-bottom: 18px;
+}
+
+.nz-footer-emblem {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(
+    145deg,
+    rgba(212, 175, 55, 0.16),
+    rgba(212, 175, 55, 0.03)
+  );
+  border: 1px solid var(--nz-border-medium);
+  display: grid;
+  place-items: center;
+  transition: transform 0.45s var(--nz-ease-luxury),
+    border-color 0.3s ease;
+}
+
+.nz-footer-logo:hover .nz-footer-emblem {
+  transform: rotate(6deg) scale(1.05);
+  border-color: var(--nz-gold-400);
+}
+
+.nz-footer-brand-name {
+  display: block;
+  font-family: var(--nz-font-display);
+  font-size: 1.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  background: linear-gradient(120deg, #fbf3d5 0%, #d4af37 55%, #f3df9b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.05;
+}
+
+.nz-footer-brand-sub {
+  display: block;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  color: var(--nz-text-muted);
+  margin-top: 3px;
+}
+
+.nz-footer-about {
+  font-size: 0.88rem;
+  line-height: 1.72;
+  color: var(--nz-text-secondary);
+  margin-bottom: 22px;
+}
+
+/* Hallmarks */
+.nz-footer-hallmarks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.nz-hallmark-badge {
+  padding: 10px 12px;
+  border-radius: var(--nz-radius-sm);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--nz-border-subtle);
+}
+
+.nz-hallmark-badge strong {
+  display: block;
+  font-family: var(--nz-font-display);
+  font-size: 1.15rem;
+  color: var(--nz-gold-300);
+  line-height: 1.2;
+}
+
+.nz-hallmark-badge span {
+  font-size: 0.74rem;
+  color: var(--nz-text-muted);
+}
+
+/* Social Links */
+.nz-footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nz-social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: var(--nz-radius-full);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--nz-border-white);
+  color: var(--nz-text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s var(--nz-ease-luxury);
+}
+
+.nz-social-btn:hover {
+  background: rgba(212, 175, 55, 0.14);
+  border-color: var(--nz-gold-400);
+  color: var(--nz-gold-100);
+  transform: translateY(-2px);
+}
+
+/* Navigation Columns */
+.nz-footer-heading {
+  font-family: var(--nz-font-display);
+  font-size: 1.42rem;
+  font-weight: 600;
+  color: var(--nz-text-primary);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--nz-border-subtle);
+}
+
+.nz-footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.nz-footer-links button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  font-size: 0.88rem;
+  color: var(--nz-text-secondary);
+  transition: color 0.25s ease, transform 0.25s var(--nz-ease-luxury);
+}
+
+.nz-link-diamond {
+  font-size: 0.58rem;
+  color: var(--nz-gold-500);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.nz-footer-links button:hover {
+  color: var(--nz-gold-200);
+  transform: translateX(4px);
+}
+
+.nz-footer-links button:hover .nz-link-diamond {
+  color: var(--nz-gold-300);
+  transform: rotate(45deg);
+}
+
+/* --------------------------------------------------------------------------
+   5. INTERACTIVE BOUTIQUE BRANCH SWITCHER & LIVE STATUS CARD
+   -------------------------------------------------------------------------- */
+.nz-branch-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 5px;
+  border-radius: var(--nz-radius-full);
+  background: var(--nz-bg-elevated);
+  border: 1px solid var(--nz-border-white);
+  margin-bottom: 14px;
+}
+
+.nz-branch-tab {
+  padding: 8px 14px;
+  border-radius: var(--nz-radius-full);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--nz-text-secondary);
+  transition: all 0.3s var(--nz-ease-luxury);
+}
+
+.nz-branch-tab:hover {
+  color: var(--nz-text-primary);
+}
+
+.nz-branch-tab.is-active {
+  background: var(--nz-gradient-gold);
+  color: var(--nz-text-dark);
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.28);
+}
+
+.nz-branch-card {
+  padding: 18px;
+  border-radius: var(--nz-radius-lg);
+  background: var(--nz-bg-elevated);
+  border: 1px solid var(--nz-border-medium);
+  animation: nzBranchCardFade 0.35s var(--nz-ease-luxury) forwards;
+}
+
+.nz-branch-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.nz-branch-status-row strong {
+  font-size: 0.96rem;
+  color: var(--nz-gold-200);
+}
+
+.nz-branch-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: var(--nz-radius-full);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nz-branch-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.nz-branch-status.is-open {
+  background: rgba(46, 204, 113, 0.14);
+  color: #58d68d;
+  border: 1px solid rgba(46, 204, 113, 0.32);
+}
+
+.nz-branch-status.is-open i {
+  background: #2ecc71;
+  animation: nzOpenBeacon 2.2s infinite;
+}
+
+.nz-branch-status.is-closed {
+  background: rgba(231, 76, 60, 0.14);
+  color: #ff8a7d;
+  border: 1px solid rgba(231, 76, 60, 0.3);
+}
+
+.nz-branch-status.is-closed i {
+  background: #e74c3c;
+}
+
+.nz-branch-address {
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--nz-text-primary);
+  margin-bottom: 4px;
+}
+
+.nz-branch-hours {
+  display: block;
+  font-size: 0.77rem;
+  color: var(--nz-text-muted);
+  margin-bottom: 12px;
+}
+
+.nz-branch-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.nz-branch-tags span {
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  color: var(--nz-gold-200);
+  font-size: 0.7rem;
+}
+
+.nz-branch-contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--nz-border-white);
+}
+
+.nz-branch-phone {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--nz-text-primary);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.nz-branch-phone:hover {
+  color: var(--nz-gold-300);
+}
+
+.nz-branch-order-link {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--nz-gold-300);
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.nz-branch-order-link:hover {
+  color: var(--nz-gold-100);
+  transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   6. TRUST, PAYMENT SYSTEMS & SECURITY STRIP
+   -------------------------------------------------------------------------- */
+.nz-footer-trust-bar {
+  padding: 22px 0;
+  background: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid var(--nz-border-subtle);
+  border-bottom: 1px solid var(--nz-border-subtle);
+}
+
+.nz-trust-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.nz-trust-payments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.nz-trust-label {
+  font-size: 0.8rem;
+  color: var(--nz-text-muted);
+}
+
+.nz-payment-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nz-payment-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--nz-radius-xs);
+  background: var(--nz-bg-elevated);
+  border: 1px solid var(--nz-border-white);
+}
+
+.nz-payment-pill strong {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--nz-gold-200);
+}
+
+.nz-payment-pill span {
+  font-size: 0.68rem;
+  color: var(--nz-text-muted);
+}
+
+.nz-trust-security {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  font-size: 0.8rem;
+  color: var(--nz-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   7. BOTTOM COPYRIGHT & LEGAL BAR
+   -------------------------------------------------------------------------- */
+.nz-footer-bottom {
+  padding: 22px 0 28px;
+}
+
+.nz-bottom-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.nz-copyright {
+  font-size: 0.81rem;
+  color: var(--nz-text-muted);
+}
+
+.nz-copyright strong {
+  color: var(--nz-gold-300);
+  font-weight: 600;
+}
+
+.nz-bottom-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: var(--nz-text-muted);
+}
+
+.nz-bottom-links button {
+  color: var(--nz-text-secondary);
+  transition: color 0.25s ease;
+}
+
+.nz-bottom-links button:hover {
+  color: var(--nz-gold-300);
+}
+
+/* --------------------------------------------------------------------------
+   8. FLOATING BACK-TO-TOP BUTTON
+   -------------------------------------------------------------------------- */
+.nz-scroll-top-btn {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  z-index: 880;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--nz-bg-glass-heavy);
+  border: 1px solid var(--nz-border-medium);
+  backdrop-filter: blur(14px);
+  color: var(--nz-gold-300);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--nz-shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 18px, 0) scale(0.9);
+  transition: opacity 0.35s ease,
+    visibility 0.35s ease,
+    transform 0.35s var(--nz-ease-luxury),
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.nz-scroll-top-btn.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.nz-scroll-top-btn:hover {
+  background: var(--nz-gradient-gold);
+  border-color: transparent;
+  color: var(--nz-text-dark);
+  box-shadow: var(--nz-shadow-gold);
+  animation: nzScrollTopFloat 1.5s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   9. INTERACTIVE RING SIZE CALCULATOR & WARRANTY MODALS
+   -------------------------------------------------------------------------- */
+.nz-footer-guide-modal {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: var(--nz-radius-xl);
+  background: var(--nz-bg-secondary);
+  border: 1px solid var(--nz-border-medium);
+  padding: 36px;
+  box-shadow: var(--nz-shadow-lg);
+  animation: nzModalPop 0.4s var(--nz-ease-luxury) forwards;
+}
+
+.nz-footer-guide-modal h3 {
+  font-family: var(--nz-font-display);
+  font-size: 2rem;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.nz-guide-sub {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--nz-text-secondary);
+  margin-bottom: 24px;
+}
+
+/* Ring Size Visualizer */
+.nz-ring-calc-box {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: 24px;
+  align-items: center;
+  padding: 24px;
+  border-radius: var(--nz-radius-lg);
+  background: var(--nz-bg-elevated);
+  border: 1px solid var(--nz-border-subtle);
+  margin-bottom: 24px;
+}
+
+.nz-ring-visual-preview {
+  height: 165px;
+  border-radius: var(--nz-radius-md);
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 55, 0.12) 0%,
+    rgba(8, 8, 10, 0.85) 75%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: grid;
+  place-items: center;
+}
+
+.nz-ring-circle-graphic {
+  border-radius: 50%;
+  border: 5px solid var(--nz-gold-300);
+  display: grid;
+  place-items: center;
+  transition: width 0.2s ease, height 0.2s ease;
+  animation: nzRingBreath 3.5s infinite ease-in-out;
+}
+
+.nz-ring-circle-graphic span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--nz-gold-100);
+  white-space: nowrap;
+}
+
+.nz-ring-controls label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--nz-text-secondary);
+  margin-bottom: 10px;
+}
+
+.nz-ring-controls label strong {
+  color: var(--nz-gold-300);
+  font-size: 1.05rem;
+}
+
+.nz-ring-controls input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--nz-radius-full);
+  background: rgba(212, 175, 55, 0.25);
+  outline: none;
+  margin-bottom: 20px;
+}
+
+.nz-ring-controls input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--nz-gold-400);
+  border: 2px solid var(--nz-bg-primary);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
+  cursor: pointer;
+}
+
+.nz-ring-results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.nz-ring-res-card {
+  padding: 10px 12px;
+  border-radius: var(--nz-radius-sm);
+  background: var(--nz-bg-primary);
+  border: 1px solid var(--nz-border-white);
+}
+
+.nz-ring-res-card span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--nz-text-muted);
+}
+
+.nz-ring-res-card strong {
+  font-family: var(--nz-font-display);
+  font-size: 1.35rem;
+  color: var(--nz-gold-200);
+}
+
+.nz-guide-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Warranty Grid */
+.nz-warranty-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.nz-warranty-card {
+  padding: 20px;
+  border-radius: var(--nz-radius-md);
+  background: var(--nz-bg-elevated);
+  border: 1px solid var(--nz-border-subtle);
+}
+
+.nz-warranty-num {
+  display: inline-block;
+  font-family: var(--nz-font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--nz-gold-400);
+  margin-bottom: 6px;
+}
+
+.nz-warranty-card h4 {
+  font-size: 0.98rem;
+  color: var(--nz-text-primary);
+  margin-bottom: 6px;
+}
+
+.nz-warranty-card p {
+  font-size: 0.83rem;
+  line-height: 1.6;
+  color: var(--nz-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   10. FOOTER RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1140px) {
+  .nz-footer-columns {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px;
+  }
+}
+
+@media (max-width: 900px) {
+  .nz-prive-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .nz-ring-calc-box,
+  .nz-warranty-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .nz-footer-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .nz-prive-input-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nz-prive-form-box,
+  .nz-footer-guide-modal {
+    padding: 22px 18px;
+  }
+
+  .nz-scroll-top-btn {
+    left: 16px;
+    bottom: 84px;
+    width: 42px;
+    height: 42px;
+  }
+}
